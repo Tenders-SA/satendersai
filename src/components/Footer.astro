@@ -1,0 +1,92 @@
+---
+import { CAMPAIGN, COMPANY, SISTER_PLATFORM, SITE } from '../lib/site';
+import { buildTendersSaUrl } from '../lib/tendersSa';
+
+const browseUrl = buildTendersSaUrl('/sa-tenders', CAMPAIGN.footer, 'browse');
+const provincesUrl = buildTendersSaUrl('/sa-tenders/provinces', CAMPAIGN.footer, 'provinces');
+const categoriesUrl = buildTendersSaUrl('/sa-tenders/categories', CAMPAIGN.footer, 'categories');
+const toolsUrl = buildTendersSaUrl('/tools', CAMPAIGN.footer, 'tools');
+---
+
+<footer class="no-print mt-16 border-t border-line bg-white">
+  <div class="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-6 lg:grid-cols-12">
+    <div class="lg:col-span-4">
+      <a href="/" class="flex items-center gap-2 font-semibold text-ink hover:text-brand">
+        <span class="grid h-8 w-8 place-items-center rounded-lg bg-brand text-sm font-bold text-white">AI</span>
+        <span>AI Tenders SA</span>
+      </a>
+      <p class="mt-3 max-w-sm text-sm text-muted">
+        AI procurement guidance, readiness checks, and returnable document tools for South African suppliers.
+      </p>
+      <p class="mt-3 max-w-sm text-xs text-muted">
+        AI Tenders SA is an initiative of {COMPANY.legalName}, the company behind Tenders SA.
+      </p>
+    </div>
+
+    <nav aria-label="AI Tenders SA tools" class="lg:col-span-2">
+      <p class="text-sm font-semibold text-ink">Tools</p>
+      <ul class="mt-3 space-y-2 text-sm">
+        <li><a href="/tools/readiness-checker">Readiness checker</a></li>
+        <li><a href="/tools/rfp-checklist-generator">Checklist builder</a></li>
+        <li><a href="/tools/preference-points-calculator">Points calculator</a></li>
+        <li><a href="/guides/ai-tender-analysis-south-africa">Tender guide</a></li>
+      </ul>
+    </nav>
+
+    <nav aria-label="Tenders SA" class="lg:col-span-2">
+      <p class="text-sm font-semibold text-ink">Tenders SA</p>
+      <ul class="mt-3 space-y-2 text-sm">
+        <li><a href={browseUrl}>Browse tenders</a></li>
+        <li><a href={provincesUrl}>Provincial tenders</a></li>
+        <li><a href={categoriesUrl}>Tender categories</a></li>
+        <li><a href={toolsUrl}>Procurement tools</a></li>
+      </ul>
+    </nav>
+
+    <div class="lg:col-span-4">
+      <p class="text-sm font-semibold text-ink">Company</p>
+      <ul class="mt-3 space-y-4 text-sm">
+        <li>
+          <a
+            class="font-semibold"
+            href={COMPANY.url}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {COMPANY.name}
+          </a>
+          <span class="mt-1 block text-xs text-muted">{COMPANY.description}</span>
+        </li>
+        <li>
+          <a
+            class="font-semibold"
+            href={SISTER_PLATFORM.url}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {SISTER_PLATFORM.name}
+          </a>
+          <span class="mt-1 block text-xs text-muted">{SISTER_PLATFORM.description}</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="border-t border-line">
+    <div class="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-5 text-xs text-muted sm:px-6 md:flex-row md:items-center md:justify-between">
+      <p>
+        &copy; {new Date().getFullYear()} {SITE.name}. Operated by
+        <a class="font-semibold" href={COMPANY.url} target="_blank" rel="noopener noreferrer">{COMPANY.legalName}</a>,
+        registration {SITE.operatorRegistration}.
+      </p>
+      <nav aria-label="Legal">
+        <ul class="flex flex-wrap gap-x-4 gap-y-1">
+          <li><a href="/about">About</a></li>
+          <li><a href="/contact">Contact</a></li>
+          <li><a href="/privacy">Privacy</a></li>
+          <li><a href="/methodology">Methodology</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+</footer>

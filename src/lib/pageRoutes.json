@@ -1,0 +1,90 @@
+[
+  {
+    "path": "/",
+    "title": "AI Tenders SA | AI procurement guidance for South Africa",
+    "description": "Practical AI tender guidance, readiness checks, and returnable document tools for South African suppliers. Start with a quick readiness score.",
+    "priority": 1,
+    "changeFrequency": "weekly",
+    "lastModified": "2026-11-27"
+  },
+  {
+    "path": "/tools/readiness-checker",
+    "title": "Tender Readiness Checker for South African Bidders",
+    "description": "Check CIPC, CSD, SARS tax, B-BBEE, COIDA, and CIDB readiness before you bid, and see the SBD forms you are likely to need.",
+    "priority": 0.9,
+    "changeFrequency": "monthly",
+    "lastModified": "2026-11-27"
+  },
+  {
+    "path": "/tools/rfp-checklist-generator",
+    "title": "Tender Returnable Documents Checklist South Africa",
+    "description": "Generate a printable returnable documents checklist for municipal RFQs, national RFPs, construction bids, and SOE tenders.",
+    "priority": 0.9,
+    "changeFrequency": "monthly",
+    "lastModified": "2026-11-27"
+  },
+  {
+    "path": "/tools/preference-points-calculator",
+    "title": "80/20 and 90/10 Points Calculator South Africa",
+    "description": "Calculate price points and total preference points for South African tenders using the 80/20 and 90/10 formulas.",
+    "priority": 0.9,
+    "changeFrequency": "monthly",
+    "lastModified": "2026-11-27"
+  },
+  {
+    "path": "/tools/bid-no-bid-scorecard",
+    "title": "Bid or No-Bid Scorecard South Africa",
+    "description": "Use eight weighted questions to decide whether a South African tender is worth bidding. The scorecard includes a hard stop for blocking compliance gaps.",
+    "priority": 0.9,
+    "changeFrequency": "monthly",
+    "lastModified": "2026-11-27"
+  },
+  {
+    "path": "/guides/ai-tender-analysis-south-africa",
+    "title": "AI Tender Analysis in South Africa: Practical Guide",
+    "description": "How AI reads long tender documents, what it extracts, the common disqualification traps, and what a bidder must still verify.",
+    "priority": 0.8,
+    "changeFrequency": "monthly",
+    "lastModified": "2026-11-27"
+  },
+  {
+    "path": "/provinces",
+    "title": "Tender Guides by Province in South Africa",
+    "description": "Practical province guides for South African suppliers, starting with Gauteng, Western Cape, and KwaZulu-Natal, plus live provincial tender links.",
+    "priority": 0.7,
+    "changeFrequency": "monthly",
+    "lastModified": "2026-11-27"
+  },
+  {
+    "path": "/about",
+    "title": "About AI Tenders SA",
+    "description": "Who runs AI Tenders SA, how it relates to Tenders SA, and what the microsite does and does not promise.",
+    "priority": 0.4,
+    "changeFrequency": "monthly",
+    "lastModified": "2026-11-27"
+  },
+  {
+    "path": "/contact",
+    "title": "Contact AI Tenders SA",
+    "description": "Contact the team behind AI Tenders SA by email, phone, or WhatsApp. The same support team handles Tenders SA account and platform questions.",
+    "priority": 0.3,
+    "changeFrequency": "monthly",
+    "lastModified": "2026-11-27"
+  },
+  {
+    "path": "/privacy",
+    "title": "Privacy Notice",
+    "description": "How AI Tenders SA handles information, why the tools store nothing, and the privacy choices available to visitors.",
+    "priority": 0.3,
+    "changeFrequency": "monthly",
+    "lastModified": "2026-11-27"
+  },
+  {
+    "path": "/methodology",
+    "title": "Methodology",
+    "description": "How AI Tenders SA produces guidance, how the readiness and preference tools work, and the limits of the information.",
+    "priority": 0.4,
+    "changeFrequency": "monthly",
+    "lastModified": "2026-11-27"
+  }
+]

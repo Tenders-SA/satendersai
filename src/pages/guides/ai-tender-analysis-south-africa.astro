@@ -1,0 +1,341 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import RelatedLinks from '../../components/RelatedLinks.astro';
+import ToolDisclaimer from '../../components/ToolDisclaimer.astro';
+import { EDITORIAL, formatEditorialDate } from '../../lib/editorial';
+import { CAMPAIGN, SITE } from '../../lib/site';
+import { buildTendersSaUrl } from '../../lib/tendersSa';
+import { articleSchema, breadcrumbSchema, faqPageSchema } from '../../lib/schema';
+
+const title = 'AI Tender Analysis in South Africa: Practical Guide';
+const description =
+  'How AI reads long tender documents, what it extracts, the common disqualification traps, and what a bidder must still verify.';
+const path = '/guides/ai-tender-analysis-south-africa';
+
+const faqs = [
+  {
+    question: 'Can AI read a scanned tender PDF?',
+    answer:
+      'Sometimes. A scanned document needs optical character recognition before any tool can read it. The quality of the scan decides the quality of the extraction, so check the output against the original pages. If the scan is poor, ask the buyer for a text version or work from the printed document.',
+  },
+  {
+    question: 'Does AI replace a bid manager?',
+    answer:
+      'No. AI is useful for finding requirements in a long document and for prompting a structured review. A person still has to confirm eligibility, sign the forms, set the price, and take responsibility for the submission.',
+  },
+  {
+    question: 'Is it safe to put a tender document into an AI tool?',
+    answer:
+      'Check the tool and the tender first. Public tender notices are usually shareable, but buyer-specific correspondence, pricing models, and personal information may be confidential. Use a tool that does not store inputs where the document is sensitive, and follow your own POPIA obligations.',
+  },
+  {
+    question: 'How early should I start analysing a tender?',
+    answer:
+      'Start as soon as the notice is published. The closing date is only one deadline. Briefing sessions, clarification questions, site inspections, and document requests often close earlier. A rushed start is one of the most common reasons a bid is incomplete.',
+  },
+  {
+    question: 'Can AI tell me whether I will win?',
+    answer:
+      'No. AI can help you understand requirements and spot gaps, but it does not know the buyer panel, the competing bids, or how evaluators will weigh functionality and price. Treat any prediction with caution and focus on eligibility and submission quality.',
+  },
+];
+
+const jsonLd = [
+  articleSchema({
+    headline: title,
+    description,
+    path,
+    datePublished: SITE.contentUpdated,
+    dateModified: SITE.contentUpdated,
+  }),
+  faqPageSchema(faqs),
+  breadcrumbSchema([
+    { name: 'Home', path: '/' },
+    { name: 'Guides', path },
+  ]),
+];
+
+const methodologyUrl = buildTendersSaUrl('/methodology/ai-tender-matching', CAMPAIGN.guideAi, 'inline_methodology');
+const readinessUrl = buildTendersSaUrl('/tools/readiness-assessment', CAMPAIGN.guideAi, 'inline_readiness');
+const radarUrl = buildTendersSaUrl('/tender-radar', CAMPAIGN.guideAi, 'inline_alerts');
+const browseUrl = buildTendersSaUrl('/sa-tenders/tenders', CAMPAIGN.guideAi, 'inline_browse');
+---
+
+<BaseLayout title={title} description={description} path={path} jsonLd={jsonLd} ogType="article">
+  <div class="mx-auto max-w-3xl px-4 py-10 sm:px-6">
+    <Breadcrumbs items={[{ name: 'Home', path: '/' }, { name: 'Guides', path }]} />
+
+    <article class="mt-4">
+      <header>
+        <p class="text-sm font-semibold uppercase tracking-wide text-brand">Pillar guide</p>
+        <h1 class="mt-2 text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+          How to analyse South African tender documents with AI
+        </h1>
+        <p class="mt-3 text-lg text-muted">
+          A practical guide to using AI for tender analysis without handing over the judgement that a bid still needs.
+        </p>
+        <p class="mt-3 text-xs text-muted">
+          Author: {EDITORIAL.authorName || 'NEEDS_HUMAN_INPUT'}. Reviewed by:{' '}
+          {EDITORIAL.reviewerName || 'NEEDS_HUMAN_INPUT'}. Reviewed: {formatEditorialDate(EDITORIAL.reviewedDate)}. Read
+          the{' '}<a href="/methodology">methodology note</a>.
+        </p>
+      </header>
+
+      <nav aria-label="On this page" class="mt-8 rounded-2xl border border-line bg-white p-5">
+        <p class="text-sm font-semibold text-ink">On this page</p>
+        <ol class="mt-2 space-y-1 text-sm">
+          <li><a href="#what-ai-does">What AI does with a tender document</a></li>
+          <li><a href="#limits">What AI is good at, and what it is not</a></li>
+          <li><a href="#traps">Seven administrative disqualification traps</a></li>
+          <li><a href="#workflow">A practical bid preparation workflow</a></li>
+          <li><a href="#points">Preference points and pricing</a></li>
+          <li><a href="#safety">Using AI safely</a></li>
+          <li><a href="#faq">Frequently asked questions</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="what-ai-does" class="mt-10 text-2xl font-bold tracking-tight text-ink">
+        What AI does with a tender document
+      </h2>
+      <p class="mt-3 text-muted">
+        A South African tender pack can run from a few pages to well over a hundred. It usually mixes the invitation to
+        bid, the terms of reference, the returnable schedules, a pricing schedule, evaluation criteria, and sometimes a
+        draft contract. The information a bidder needs is spread across all of it. AI is useful because it can read the
+        whole pack at once and pull the details into one view.
+      </p>
+      <p class="mt-3 text-muted">
+        A good analysis answers a short list of questions. What is the closing date and time, and where must the bid be
+        submitted? Is there a compulsory briefing session, site inspection, or clarification deadline? Which documents
+        must come back, and which SBD forms apply? Is there a functionality threshold before price is considered? Does
+        the tender use 80/20 or 90/10 preference points, and what specific goals can be claimed? Are there mandatory
+        registrations such as CSD, CIDB, or a municipal vendor list? Are there special conditions about subcontracting,
+        local content, insurance, or guarantees?
+      </p>
+      <p class="mt-3 text-muted">
+        Extraction is the easy part. The harder part is deciding what the extracted requirement means for your business.
+        That is why the output should be treated as a structured summary that a person reviews, not as an answer key. For
+        how the main platform approaches matching and extraction, read the{' '}
+        <a class="font-semibold" href={methodologyUrl}>Tenders SA methodology</a>.
+      </p>
+
+      <h2 id="limits" class="mt-10 text-2xl font-bold tracking-tight text-ink">
+        What AI is good at, and what it is not
+      </h2>
+      <p class="mt-3 text-muted">
+        AI is good at finding repeated requirements, summarising long prose, comparing a checklist against a document,
+        and turning a dense specification into a list of questions. It is also good at spotting the difference between a
+        mandatory requirement and a desirable one, provided the document states that difference clearly.
+      </p>
+      <p class="mt-3 text-muted">
+        AI is not good at making a decision for you. It can miss a requirement that sits in an annexure, misread a table,
+        or invent a detail when the source is ambiguous. It does not know whether your company can actually deliver the
+        work, whether your price is sustainable, or whether a buyer will accept an alternative. Those are commercial and
+        professional judgements. Use the tool to prepare the questions, then answer them with the tender document, the
+        buyer, and your own team.
+      </p>
+
+      <h2 id="traps" class="mt-10 text-2xl font-bold tracking-tight text-ink">
+        Seven administrative disqualification traps
+      </h2>
+      <p class="mt-3 text-muted">
+        Most rejected bids are not rejected because the idea was weak. They are rejected because a document was missing,
+        stale, unsigned, or submitted in the wrong way. These are the traps worth checking before every submission.
+      </p>
+
+      <h3 class="mt-6 text-lg font-semibold text-ink">1. A tax compliance status that cannot be verified</h3>
+      <p class="mt-2 text-muted">
+        A tax compliance PIN is not a one-time document. The buyer must be able to verify it on the SARS system at the
+        time of evaluation. A PIN linked to the wrong entity, an expired PIN, or a status that has changed since you
+        downloaded it can disqualify the bid. Check it close to the closing date, not only when you start preparing.
+      </p>
+
+      <h3 class="mt-6 text-lg font-semibold text-ink">2. A stale Central Supplier Database record</h3>
+      <p class="mt-2 text-muted">
+        Buyers use the CSD to confirm that a supplier exists and is eligible. If your banking details, address, or
+        contact information changed and the CSD was not updated, the bid can fail a verification step. Download a
+        current CSD report and make sure the supplier number on the bid matches the report.
+      </p>
+
+      <h3 class="mt-6 text-lg font-semibold text-ink">3. B-BBEE evidence for the wrong entity</h3>
+      <p class="mt-2 text-muted">
+        A B-BBEE affidavit or certificate must match the bidding entity and be valid on the closing date. A parent
+        company's certificate does not automatically cover a subsidiary, and a joint venture needs its own
+        documentation. Check the expiry date and the ownership details before you rely on the points.
+      </p>
+
+      <h3 class="mt-6 text-lg font-semibold text-ink">4. Missing SBD forms or signatures</h3>
+      <p class="mt-2 text-muted">
+        SBD 1, SBD 4, SBD 6.1, SBD 8, and SBD 9 appear often, but the exact set depends on the tender. A blank field, a
+        missing signature, or a declaration signed by someone without authority is an easy rejection. Treat the
+        returnable schedule as a contract: every item, every page, every signature.
+      </p>
+
+      <h3 class="mt-6 text-lg font-semibold text-ink">5. Missing a compulsory briefing or site inspection</h3>
+      <p class="mt-2 text-muted">
+        Some tenders make attendance compulsory. If you arrive late, leave early, or send someone who cannot sign the
+        attendance register, the bid may be rejected. AI can flag the date and place, but a person must put it in the
+        calendar and confirm the attendance rules.
+      </p>
+
+      <h3 class="mt-6 text-lg font-semibold text-ink">6. An incomplete pricing schedule</h3>
+      <p class="mt-2 text-muted">
+        A price that is written in the wrong place, a rate left blank, or a total that does not reconcile can make the
+        bid non-responsive. Read the pricing instructions and the evaluation method together. If the buyer evaluates
+        functionality before price, a low price will not rescue a weak technical response.
+      </p>
+
+      <h3 class="mt-6 text-lg font-semibold text-ink">7. Submitting late or through the wrong channel</h3>
+      <p class="mt-2 text-muted">
+        A closing date is a deadline, not a target. Online portals can fail, email inboxes can reject large files, and
+        physical delivery addresses can be wrong. Confirm the channel, test the upload early, and keep proof of
+        submission. If the tender requires a specific file format or size, check it before the final hour.
+      </p>
+      <p class="mt-3 text-muted">
+        For a full document-level review, use the{' '}
+        <a class="font-semibold" href={readinessUrl}>readiness assessment on Tenders SA</a>. It covers the same ground
+        in more detail and can be repeated as you close the gaps.
+      </p>
+
+      <h2 id="workflow" class="mt-10 text-2xl font-bold tracking-tight text-ink">
+        A practical bid preparation workflow
+      </h2>
+      <p class="mt-3 text-muted">
+        A repeatable workflow is more useful than a long checklist. The sequence below keeps the decision to bid separate
+        from the work of bidding, so you do not spend days on a tender you cannot win.
+      </p>
+
+      <h3 class="mt-6 text-lg font-semibold text-ink">Step 1: Qualify the opportunity</h3>
+      <p class="mt-2 text-muted">
+        Read the scope, the eligibility rules, and the mandatory requirements. Decide whether you can deliver, whether
+        you have the required registrations, and whether the closing date leaves enough time. If the answer is no, stop.
+        A disciplined no is cheaper than an incomplete yes.
+      </p>
+
+      <h3 class="mt-6 text-lg font-semibold text-ink">Step 2: Build a returnables matrix</h3>
+      <p class="mt-2 text-muted">
+        List every document the buyer asks for, who owns it, and where it is stored. Add the ones the buyer implies but
+        does not name, such as proof of authority to sign or a bank confirmation letter. This matrix becomes your
+        submission checklist. The{' '}
+        <a href="/tools/rfp-checklist-generator">returnable documents checklist</a> is a good starting point.
+      </p>
+
+      <h3 class="mt-6 text-lg font-semibold text-ink">Step 3: Ask questions early</h3>
+      <p class="mt-2 text-muted">
+        If the scope or a requirement is unclear, use the buyer's clarification channel before the deadline. Put the
+        question in writing and keep the response. Do not rely on a verbal answer from a briefing session unless the
+        buyer confirms it in writing.
+      </p>
+
+      <h3 class="mt-6 text-lg font-semibold text-ink">Step 4: Price the bid</h3>
+      <p class="mt-2 text-muted">
+        Build the price from the cost of delivery, not from a guessed target. Then test the price against the evaluation
+        method. If the tender uses preference points, see how a change in price affects the score before you finalise it.
+      </p>
+
+      <h3 class="mt-6 text-lg font-semibold text-ink">Step 5: Run a compliance review</h3>
+      <p class="mt-2 text-muted">
+        Give the pack to someone who did not write it. Ask them to check every returnable item, every signature, and
+        every date. AI can help here by comparing the returnables matrix against the final pack, but the reviewer must
+        open the actual files.
+      </p>
+
+      <h3 class="mt-6 text-lg font-semibold text-ink">Step 6: Submit early and keep proof</h3>
+      <p class="mt-2 text-muted">
+        Submit at least one working day before the deadline where the channel allows it. Keep the confirmation, the
+        uploaded files, and a complete copy of the bid. If something goes wrong, you want evidence of what you sent and
+        when.
+      </p>
+      <p class="mt-3 text-muted">
+        When you are ready to look at live opportunities, browse{' '}
+        <a class="font-semibold" href={browseUrl}>current tenders on Tenders SA</a>. If you want to monitor new
+        notices, set up{' '}
+        <a class="font-semibold" href={radarUrl}>tender alerts</a> rather than checking the site every day.
+      </p>
+
+      <h2 id="points" class="mt-10 text-2xl font-bold tracking-tight text-ink">
+        Preference points and pricing
+      </h2>
+      <p class="mt-3 text-muted">
+        In broad terms, 80/20 applies to tenders from R30,000 up to R50 million and 90/10 applies above R50 million.
+        Price carries most of the available points, and specific goals points are capped. A lower price improves the
+        price score quickly, but a bid that is priced below the cost of delivery is not a win. Use the{' '}
+        <a href="/tools/preference-points-calculator">preference points calculator</a> to test scenarios, then confirm the
+        regime in the tender document. The Public Procurement Act 2024 is being implemented and regulations may change,
+        so the notice is the final authority.
+      </p>
+
+      <h2 id="safety" class="mt-10 text-2xl font-bold tracking-tight text-ink">Using AI safely</h2>
+      <p class="mt-3 text-muted">
+        Keep three rules in place. First, work from the source document and check the extracted detail against the page it
+        came from. Second, do not let an AI tool generate facts about your company, your registrations, or your
+        experience. Third, be careful with confidential information. A public tender notice is usually shareable, but
+        your pricing model, staff details, and buyer correspondence may not be. The tools on this site run in your
+        browser and store nothing, but any external AI service you use has its own terms.
+      </p>
+
+      <h2 id="faq" class="mt-10 text-2xl font-bold tracking-tight text-ink">Frequently asked questions</h2>
+      <div class="mt-4 divide-y divide-line rounded-2xl border border-line bg-white">
+        {
+          faqs.map((faq) => (
+            <details class="group p-5">
+              <summary class="cursor-pointer list-none text-sm font-semibold text-ink marker:hidden">
+                <span class="flex items-center justify-between gap-4">
+                  {faq.question}
+                  <span aria-hidden="true" class="text-brand group-open:rotate-45">+</span>
+                </span>
+              </summary>
+              <p class="mt-3 text-sm text-muted">{faq.answer}</p>
+            </details>
+          ))
+        }
+      </div>
+
+      <section class="mt-10 rounded-2xl border border-line bg-white p-5 sm:p-6" aria-labelledby="sources-heading">
+        <h2 id="sources-heading" class="text-xl font-semibold text-ink">Sources and official references</h2>
+        <p class="mt-2 text-sm text-muted">
+          This guide names the following bodies. Official source links are pending verification and are not linked in
+          this build.
+        </p>
+        <ul class="mt-3 list-disc space-y-1 pl-5 text-sm text-muted">
+          <li>Companies and Intellectual Property Commission (CIPC)</li>
+          <li>Central Supplier Database (CSD), National Treasury</li>
+          <li>South African Revenue Service (SARS)</li>
+          <li>B-BBEE Commission</li>
+          <li>Construction Industry Development Board (CIDB)</li>
+          <li>Compensation Fund (COIDA)</li>
+          <li>National Treasury (PPPFA and Public Procurement Act 2024)</li>
+        </ul>
+      </section>
+
+      <RelatedLinks
+        links={[
+          {
+            href: '/tools/readiness-checker',
+            title: 'Tender readiness checker',
+            reason: 'Check the compliance documents that must be in place before you start the bid.',
+          },
+          {
+            href: '/tools/rfp-checklist-generator',
+            title: 'Returnable documents checklist',
+            reason: 'Build the submission checklist described in the workflow above.',
+          },
+          {
+            href: '/tools/preference-points-calculator',
+            title: 'Preference points calculator',
+            reason: 'Test the price and preference-point scenarios before you set your price.',
+          },
+        ]}
+      />
+
+      <p class="mt-6 text-sm text-muted">
+        Final details must always be confirmed against the source tender notice. If a requirement in this guide conflicts
+        with the notice, the notice controls.
+      </p>
+
+      <div class="mt-6">
+        <ToolDisclaimer campaign={CAMPAIGN.guideAi} />
+      </div>
+    </article>
+  </div>
+</BaseLayout>

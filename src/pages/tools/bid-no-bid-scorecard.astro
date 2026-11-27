@@ -1,0 +1,90 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import BidNoBidScorecard from '../../components/BidNoBidScorecard';
+import RelatedLinks from '../../components/RelatedLinks.astro';
+import ToolDisclaimer from '../../components/ToolDisclaimer.astro';
+import { breadcrumbSchema, webApplicationSchema } from '../../lib/schema';
+import { CAMPAIGN } from '../../lib/site';
+
+const title = 'Bid or No-Bid Scorecard South Africa';
+const description =
+  'Use eight weighted questions to decide whether a South African tender is worth bidding. The scorecard includes a hard stop for blocking compliance gaps.';
+const path = '/tools/bid-no-bid-scorecard';
+
+const jsonLd = [
+  webApplicationSchema({ name: title, description, path }),
+  breadcrumbSchema([
+    { name: 'Home', path: '/' },
+    { name: 'Bid or No-Bid Scorecard', path },
+  ]),
+];
+---
+
+<BaseLayout title={title} description={description} path={path} jsonLd={jsonLd}>
+  <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+    <div class="no-print">
+      <Breadcrumbs items={[{ name: 'Home', path: '/' }, { name: 'Bid or No-Bid Scorecard', path }]} />
+    </div>
+
+    <header class="no-print mt-4 max-w-3xl">
+      <p class="text-sm font-semibold uppercase tracking-wide text-brand">Free browser-based tool</p>
+      <h1 class="mt-2 text-3xl font-bold tracking-tight text-ink sm:text-4xl">Bid or no-bid scorecard</h1>
+      <p class="mt-3 text-lg text-muted">
+        Answer eight weighted questions to decide whether a tender deserves a full bid. The result highlights the two
+        weakest areas and one practical next action for each.
+      </p>
+    </header>
+
+    <div class="mt-8">
+      <BidNoBidScorecard client:load />
+    </div>
+
+    <div class="mt-8 max-w-3xl">
+      <ToolDisclaimer campaign={CAMPAIGN.bidNoBid} />
+    </div>
+
+    <section class="no-print mt-12 max-w-3xl" aria-labelledby="scorecard-methodology">
+      <h2 id="scorecard-methodology" class="text-xl font-semibold text-ink">How the score is calculated</h2>
+      <div class="mt-2 space-y-3 text-sm text-muted">
+        <p>
+          Each question is scored from 1 to 5. Fit, capacity, financial security, competition, margin, and buyer
+          relationship carry a weight of 1. Compliance gaps and time to prepare carry a weight of 2 because they decide
+          whether a strong bid is possible at all.
+        </p>
+        <p>
+          The weighted score is divided by the maximum possible score and expressed as a percentage. A score of 70% or
+          more is a Go. A score from 45% to 69% is Conditional. Below 45% is a No-go. If you mark a blocking compliance
+          gap that cannot be closed before the closing date, the result is No-go regardless of the percentage.
+        </p>
+        <p>
+          The scorecard is a structured prompt, not a prediction. It does not know the buyer's panel, the competing bids,
+          or the quality of your final submission. Use it to decide where to spend preparation time, then confirm every
+          requirement against the tender notice.
+        </p>
+      </div>
+    </section>
+
+    <div class="no-print">
+      <RelatedLinks
+        links={[
+          {
+            href: '/tools/preference-points-calculator',
+            title: 'Preference points calculator',
+            reason: 'Price the bid once you decide it is worth pursuing.',
+          },
+          {
+            href: '/tools/readiness-checker',
+            title: 'Tender readiness checker',
+            reason: 'Check the compliance gaps that trigger the hard stop.',
+          },
+          {
+            href: '/guides/ai-tender-analysis-south-africa',
+            title: 'AI tender analysis guide',
+            reason: 'Read the tender pack before you commit to the scorecard answers.',
+          },
+        ]}
+      />
+    </div>
+  </div>
+</BaseLayout>

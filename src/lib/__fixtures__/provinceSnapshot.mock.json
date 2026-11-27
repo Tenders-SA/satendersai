@@ -1,0 +1,20 @@
+{
+  "fixture": "FAKE - local development only",
+  "asOf": "2026-11-27",
+  "activeTenders": 602,
+  "topCategories": [
+    { "name": "Construction and civil works", "count": 142 },
+    { "name": "Professional services", "count": 96 },
+    { "name": "General supplies", "count": 74 },
+    { "name": "ICT and telecoms", "count": 51 },
+    { "name": "Maintenance and repairs", "count": 38 }
+  ],
+  "awardValue": {
+    "currency": "ZAR",
+    "p25": 250000,
+    "median": 1200000,
+    "p75": 4500000,
+    "sampleSize": 120
+  },
+  "definitions": "FAKE FIXTURE. Counts and award values are not live and must never be used in production."
+}

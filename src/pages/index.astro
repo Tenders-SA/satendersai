@@ -1,0 +1,264 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { CAMPAIGN, SITE } from '../lib/site';
+import { buildTendersSaUrl } from '../lib/tendersSa';
+import { organizationSchema, webPageSchema, websiteSchema } from '../lib/schema';
+
+const title = 'AI Tenders SA | AI procurement guidance for South Africa';
+const description =
+  'Practical AI tender guidance, readiness checks, and returnable document tools for South African suppliers. Start with a quick readiness score.';
+const path = '/';
+
+const primaryTendersUrl = buildTendersSaUrl('/sa-tenders', CAMPAIGN.homeHero, 'primary');
+const readinessUrl = '/tools/readiness-checker';
+const checklistUrl = '/tools/rfp-checklist-generator';
+const pointsUrl = '/tools/preference-points-calculator';
+const scorecardUrl = '/tools/bid-no-bid-scorecard';
+const provincesIndexUrl = buildTendersSaUrl('/sa-tenders/provinces', CAMPAIGN.homeProvinces, 'index');
+const constructionUrl = buildTendersSaUrl(
+  '/sa-tenders/categories/construction',
+  CAMPAIGN.homeCategories,
+  'construction',
+);
+const servicesUrl = buildTendersSaUrl(
+  '/sa-tenders/categories/services-professional',
+  CAMPAIGN.homeCategories,
+  'services',
+);
+const methodologyUrl = buildTendersSaUrl('/methodology/ai-tender-matching', CAMPAIGN.homeHero, 'methodology');
+
+const provinces = [
+  { name: 'Gauteng', slug: 'gauteng' },
+  { name: 'Western Cape', slug: 'western-cape' },
+  { name: 'KwaZulu-Natal', slug: 'kwazulu-natal' },
+  { name: 'Eastern Cape', slug: 'eastern-cape' },
+  { name: 'Limpopo', slug: 'limpopo' },
+  { name: 'Mpumalanga', slug: 'mpumalanga' },
+  { name: 'North West', slug: 'north-west' },
+  { name: 'Free State', slug: 'free-state' },
+  { name: 'Northern Cape', slug: 'northern-cape' },
+];
+
+const tools = [
+  {
+    name: 'Tender readiness checker',
+    href: readinessUrl,
+    description:
+      'A quick check of CIPC, CSD, tax, B-BBEE, COIDA, and CIDB readiness. See the gaps to fix before you bid.',
+    action: 'Check readiness',
+  },
+  {
+    name: 'Returnable documents checklist',
+    href: checklistUrl,
+    description:
+      'Generate a printable or copyable list of returnable documents for municipal RFQs, national RFPs, construction bids, and SOE tenders.',
+    action: 'Build a checklist',
+  },
+  {
+    name: 'Preference points calculator',
+    href: pointsUrl,
+    description:
+      'Test price and preference-point scenarios for 80/20 and 90/10 tenders using the standard formula.',
+    action: 'Calculate points',
+  },
+  {
+    name: 'Bid or no-bid scorecard',
+    href: scorecardUrl,
+    description:
+      'Use eight weighted questions to decide whether a tender is worth bidding, with a hard stop for blocking compliance gaps.',
+    action: 'Score the bid',
+  },
+];
+
+const jsonLd = [
+  organizationSchema(),
+  websiteSchema(),
+  webPageSchema({ name: title, description, path }),
+];
+---
+
+<BaseLayout title={title} description={description} path={path} jsonLd={jsonLd}>
+  <section class="border-b border-line bg-white">
+    <div class="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:py-20">
+      <div>
+        <p class="inline-flex items-center rounded-full border border-brand/30 bg-brand-soft px-3 py-1 text-xs font-semibold text-brand-dark">
+          Guidance for South African suppliers
+        </p>
+        <h1 class="mt-4 text-4xl font-bold tracking-tight text-ink sm:text-5xl">
+          Practical AI tender tools for South African suppliers
+        </h1>
+        <p class="mt-4 max-w-2xl text-lg text-muted">
+          Use AI-assisted guidance to understand what a tender asks for, check your compliance documents, and decide
+          whether a bid is worth the effort. Then search live opportunities on Tenders SA.
+        </p>
+        <div class="mt-7 flex flex-col gap-3 sm:flex-row">
+          <a
+            href={primaryTendersUrl}
+            class="inline-flex items-center justify-center rounded-full bg-brand px-6 py-3 text-sm font-semibold text-white hover:bg-brand-dark"
+          >
+            Explore live tenders on Tenders SA
+          </a>
+          <a
+            href={readinessUrl}
+            class="inline-flex items-center justify-center rounded-full border border-brand px-6 py-3 text-sm font-semibold text-brand hover:bg-brand-soft"
+          >
+            Try the readiness checker
+          </a>
+          <a
+            href={buildTendersSaUrl('/register', CAMPAIGN.homeHero, 'register')}
+            class="inline-flex items-center justify-center rounded-full border border-line px-6 py-3 text-sm font-semibold text-ink hover:bg-surface"
+          >
+            Create a free account
+          </a>
+        </div>
+        <p class="mt-4 text-sm text-muted">
+          The tools are free and need no sign-up. A free Tenders SA account adds matching tenders and alerts.
+        </p>
+      </div>
+
+      <div class="rounded-2xl border border-line bg-surface p-6">
+        <p class="text-sm font-semibold text-ink">What this site is for</p>
+        <ul class="mt-4 space-y-3 text-sm text-muted">
+          <li class="flex gap-2">
+            <span aria-hidden="true" class="mt-0.5 text-brand">&#10003;</span>
+            <span>Turn a long tender notice into the checks that decide whether you can bid.</span>
+          </li>
+          <li class="flex gap-2">
+            <span aria-hidden="true" class="mt-0.5 text-brand">&#10003;</span>
+            <span>See the documents a buyer is likely to reject you for leaving out.</span>
+          </li>
+          <li class="flex gap-2">
+            <span aria-hidden="true" class="mt-0.5 text-brand">&#10003;</span>
+            <span>Understand price and preference points before you set your price.</span>
+          </li>
+          <li class="flex gap-2">
+            <span aria-hidden="true" class="mt-0.5 text-brand">&#10003;</span>
+            <span>Move to live opportunities on Tenders SA when you are ready.</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 py-14 sm:px-6" aria-labelledby="tools-heading">
+    <div class="max-w-3xl">
+      <h2 id="tools-heading" class="text-3xl font-bold tracking-tight text-ink">Start with the right next step</h2>
+      <p class="mt-3 text-muted">
+        Each tool answers one question. Use the result to decide what to fix, what to prepare, and whether to bid.
+      </p>
+    </div>
+
+    <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        tools.map((tool) => (
+          <article class="flex flex-col rounded-2xl border border-line bg-white p-5">
+            <h3 class="text-lg font-semibold text-ink">{tool.name}</h3>
+            <p class="mt-2 flex-1 text-sm text-muted">{tool.description}</p>
+            <a class="mt-4 inline-flex items-center gap-1 text-sm font-semibold" href={tool.href}>
+              {tool.action} <span aria-hidden="true">&#8594;</span>
+            </a>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="border-y border-line bg-white" aria-labelledby="how-heading">
+    <div class="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+      <h2 id="how-heading" class="text-3xl font-bold tracking-tight text-ink">How it works</h2>
+      <div class="mt-8 grid gap-6 md:grid-cols-3">
+        <div>
+          <p class="text-sm font-semibold text-brand">1. Check the basics</p>
+          <p class="mt-2 text-sm text-muted">
+            Run a quick readiness check. Fix the documents that block a submission before you spend time on a detailed
+            proposal.
+          </p>
+        </div>
+        <div>
+          <p class="text-sm font-semibold text-brand">2. Read the requirement</p>
+          <p class="mt-2 text-sm text-muted">
+            Use the guide to see how AI extracts closing dates, briefing sessions, returnables, thresholds, and
+            preference points from a long document.
+          </p>
+        </div>
+        <div>
+          <p class="text-sm font-semibold text-brand">3. Search live opportunities</p>
+          <p class="mt-2 text-sm text-muted">
+            When the gaps are closed, move to Tenders SA to search active tenders and use its matching and alert tools.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 py-14 sm:px-6" aria-labelledby="provinces-heading">
+    <div class="max-w-3xl">
+      <h2 id="provinces-heading" class="text-3xl font-bold tracking-tight text-ink">Coverage across South Africa</h2>
+      <p class="mt-3 text-muted">
+        Tenders SA groups live opportunities by province and by buyer. Start with the province where you can deliver, or
+        browse the full provincial index.
+      </p>
+    </div>
+
+    <div class="mt-6 flex flex-wrap gap-2">
+      {
+        provinces.map((province) => (
+          <a
+            class="rounded-full border border-line bg-white px-3 py-1.5 text-sm font-medium text-ink hover:border-brand hover:text-brand"
+            href={buildTendersSaUrl(`/sa-tenders/provinces/${province.slug}`, CAMPAIGN.homeProvinces, province.slug)}
+          >
+            {province.name}
+          </a>
+        ))
+      }
+      <a
+        class="rounded-full bg-brand px-3 py-1.5 text-sm font-semibold text-white hover:bg-brand-dark"
+        href={provincesIndexUrl}
+      >
+        All provinces
+      </a>
+    </div>
+
+    <div class="mt-8 grid gap-5 md:grid-cols-2">
+      <a
+        class="rounded-2xl border border-line bg-white p-5 hover:border-brand"
+        href={constructionUrl}
+      >
+        <p class="font-semibold text-ink">Construction and civil engineering</p>
+        <p class="mt-1 text-sm text-muted">
+          Browse construction tenders, then check CIDB grading and class of work before you bid.
+        </p>
+      </a>
+      <a
+        class="rounded-2xl border border-line bg-white p-5 hover:border-brand"
+        href={servicesUrl}
+      >
+        <p class="font-semibold text-ink">Professional and business services</p>
+        <p class="mt-1 text-sm text-muted">
+          Browse consulting, ICT, and service opportunities where functionality and references often decide the outcome.
+        </p>
+      </a>
+    </div>
+  </section>
+
+  <section class="border-t border-line bg-white">
+    <div class="mx-auto max-w-4xl px-4 py-14 sm:px-6">
+      <h2 class="text-2xl font-bold tracking-tight text-ink">Clear about what this site is</h2>
+      <div class="mt-4 space-y-3 text-sm text-muted">
+        <p>
+          {SITE.name} is an AI procurement guidance initiative operated by {SITE.operator}, the company behind Tenders SA
+          (tenders-sa.org). It is not a government authority, issuing organisation, or procurement regulator.
+        </p>
+        <p>
+          Always confirm tender details, eligibility, and submission instructions with the source tender notice or issuing
+          organisation. For how AI matching works on the main platform, read the{' '}
+          <a class="font-semibold" href={methodologyUrl}>Tenders SA methodology</a>.
+        </p>
+        <p>
+          <a class="font-semibold" href="/methodology">Read the AI Tenders SA methodology</a> or{' '}
+          <a class="font-semibold" href="/about">learn who runs the site</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

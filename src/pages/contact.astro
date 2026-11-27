@@ -1,0 +1,91 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { CONTACT, SITE } from '../lib/site';
+import { breadcrumbSchema, webPageSchema } from '../lib/schema';
+
+const title = 'Contact AI Tenders SA';
+const description =
+  'Contact the team behind AI Tenders SA by email, phone, or WhatsApp. The same support team handles Tenders SA account and platform questions.';
+const path = '/contact';
+
+const jsonLd = [
+  webPageSchema({ name: title, description, path }),
+  breadcrumbSchema([
+    { name: 'Home', path: '/' },
+    { name: 'Contact', path },
+  ]),
+];
+---
+
+<BaseLayout title={title} description={description} path={path} jsonLd={jsonLd}>
+  <div class="mx-auto max-w-3xl px-4 py-10 sm:px-6">
+    <Breadcrumbs items={[{ name: 'Home', path: '/' }, { name: 'Contact', path }]} />
+
+    <header class="mt-4">
+      <h1 class="text-3xl font-bold tracking-tight text-ink sm:text-4xl">Contact</h1>
+      <p class="mt-3 text-lg text-muted">
+        AI Tenders SA is operated by {SITE.operator}, registration number {SITE.operatorRegistration}. The same support
+        team handles this site and Tenders SA account questions.
+      </p>
+    </header>
+
+    <div class="mt-6 grid gap-4 sm:grid-cols-3">
+      <a
+        class="rounded-2xl border border-line bg-white p-5 hover:border-brand"
+        href={`mailto:${CONTACT.email}`}
+      >
+        <p class="text-sm font-semibold text-brand">Email</p>
+        <p class="mt-2 break-words text-sm text-ink">{CONTACT.email}</p>
+        <p class="mt-1 text-xs text-muted">Send us an email</p>
+      </a>
+
+      <a class="rounded-2xl border border-line bg-white p-5 hover:border-brand" href={CONTACT.phoneHref}>
+        <p class="text-sm font-semibold text-brand">Phone</p>
+        <p class="mt-2 text-sm text-ink">{CONTACT.phoneDisplay}</p>
+        <p class="mt-1 text-xs text-muted">Call us directly</p>
+      </a>
+
+      <a
+        class="rounded-2xl border border-line bg-white p-5 hover:border-brand"
+        href={CONTACT.whatsappHref}
+        rel="noopener"
+      >
+        <p class="text-sm font-semibold text-brand">WhatsApp</p>
+        <p class="mt-2 text-sm text-ink">{CONTACT.phoneDisplay}</p>
+        <p class="mt-1 text-xs text-muted">Chat with us on WhatsApp</p>
+      </a>
+    </div>
+
+    <p class="mt-4 rounded-xl border border-line bg-brand-soft/60 p-4 text-sm text-muted">
+      Support hours: {CONTACT.supportHours}. {CONTACT.responseTime}
+    </p>
+
+    <div class="mt-8 space-y-6 text-muted">
+      <section>
+        <h2 class="text-xl font-semibold text-ink">For questions about this site</h2>
+        <p class="mt-2">
+          Use the email, phone, or WhatsApp channel above. The site does not run a contact form and does not collect
+          messages. When you contact us, mention that your question is about {SITE.name} so it reaches the right person.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-xl font-semibold text-ink">For questions about a live tender</h2>
+        <p class="mt-2">
+          Contact the issuing organisation named in the tender notice. AI Tenders SA cannot answer questions about
+          eligibility, briefing sessions, or submission requirements for a specific tender. Those answers must come from
+          the buyer.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-xl font-semibold text-ink">For account or platform support</h2>
+        <p class="mt-2">
+          Account, billing, and platform support are handled by the same team. Use the email, phone, or WhatsApp channel
+          above and include the email address on your Tenders SA account so the team can find it quickly.
+        </p>
+      </section>
+    </div>
+  </div>
+</BaseLayout>

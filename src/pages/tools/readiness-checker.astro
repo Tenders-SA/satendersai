@@ -1,0 +1,108 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import ReadinessChecker from '../../components/ReadinessChecker';
+import RelatedLinks from '../../components/RelatedLinks.astro';
+import ToolDisclaimer from '../../components/ToolDisclaimer.astro';
+import { breadcrumbSchema, webApplicationSchema } from '../../lib/schema';
+import { CAMPAIGN, SITE } from '../../lib/site';
+import { buildTendersSaUrl } from '../../lib/tendersSa';
+
+const title = 'Tender Readiness Checker for South African Bidders';
+const description =
+  'Check CIPC, CSD, SARS tax, B-BBEE, COIDA, and CIDB readiness before you bid, and see the SBD forms you are likely to need.';
+const path = '/tools/readiness-checker';
+
+const jsonLd = [
+  webApplicationSchema({ name: title, description, path }),
+  breadcrumbSchema([
+    { name: 'Home', path: '/' },
+    { name: 'Readiness Checker', path },
+  ]),
+];
+
+const fullAssessmentUrl = buildTendersSaUrl('/tools/readiness-assessment', CAMPAIGN.toolReadiness, 'explainer_full_scan');
+const complianceUrl = buildTendersSaUrl('/tools/compliance-checker', CAMPAIGN.toolReadiness, 'explainer_compliance');
+---
+
+<BaseLayout title={title} description={description} path={path} jsonLd={jsonLd}>
+  <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+    <Breadcrumbs items={[{ name: 'Home', path: '/' }, { name: 'Readiness Checker', path }]} />
+
+    <header class="mt-4 max-w-3xl">
+      <p class="text-sm font-semibold uppercase tracking-wide text-brand">Free browser-based tool</p>
+      <h1 class="mt-2 text-3xl font-bold tracking-tight text-ink sm:text-4xl">Tender readiness checker</h1>
+      <p class="mt-3 text-lg text-muted">
+        Get a quick view of the compliance gaps that most often sink South African bids, then see which SBD forms and
+        next steps apply to your situation.
+      </p>
+    </header>
+
+    <div class="mt-8">
+      <ReadinessChecker client:load />
+    </div>
+
+    <div class="mt-8 max-w-3xl">
+      <ToolDisclaimer campaign={CAMPAIGN.toolReadiness} />
+    </div>
+
+    <div class="mt-12 grid max-w-4xl gap-8 md:grid-cols-2">
+      <section>
+        <h2 class="text-xl font-semibold text-ink">What this quick check covers</h2>
+        <p class="mt-2 text-sm text-muted">
+          The score weighs the documents a buyer is most likely to ask for: CIPC standing, a current CSD record, SARS tax
+          compliance, B-BBEE evidence, and COIDA cover. Construction bids also include CIDB grading. The result is a
+          prioritised list of what to fix, not a prediction that you will win.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-xl font-semibold text-ink">What it cannot tell you</h2>
+        <p class="mt-2 text-sm text-muted">
+          A tender can add requirements that are specific to the buyer, the sector, or the value band. Read the tender
+          notice and returnable schedules. For a deeper review, use the{' '}
+          <a class="font-semibold" href={fullAssessmentUrl}>full readiness assessment on Tenders SA</a>, or check a
+          specific set of requirements with the{' '}
+          <a class="font-semibold" href={complianceUrl}>compliance checker</a>.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-xl font-semibold text-ink">How to use the result</h2>
+        <p class="mt-2 text-sm text-muted">
+          Start with the gaps that block a submission: CIPC, CSD, tax, and COIDA usually cannot be fixed on the closing
+          day. B-BBEE and CIDB may take longer. If the score is low, decide whether there is enough time to close the
+          gaps before the closing date instead of submitting a weak bid.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-xl font-semibold text-ink">Privacy</h2>
+        <p class="mt-2 text-sm text-muted">
+          All checks run in your browser. Nothing is sent to {SITE.name} and nothing is stored. You can close the page
+          and start again at any time.
+        </p>
+      </section>
+    </div>
+
+    <RelatedLinks
+      links={[
+        {
+          href: '/guides/ai-tender-analysis-south-africa',
+          title: 'How to analyse tender documents with AI',
+          reason: 'See the seven disqualification traps and a practical bid preparation workflow.',
+        },
+        {
+          href: '/tools/rfp-checklist-generator',
+          title: 'Returnable documents checklist',
+          reason: 'Turn the gaps into a submission checklist you can copy or print.',
+        },
+        {
+          href: '/tools/preference-points-calculator',
+          title: 'Preference points calculator',
+          reason: 'Test price and preference-point scenarios before you set your price.',
+        },
+      ]}
+    />
+  </div>
+</BaseLayout>

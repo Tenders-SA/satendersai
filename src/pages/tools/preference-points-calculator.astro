@@ -1,0 +1,84 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import PreferencePointsCalculator from '../../components/PreferencePointsCalculator';
+import RelatedLinks from '../../components/RelatedLinks.astro';
+import ToolDisclaimer from '../../components/ToolDisclaimer.astro';
+import { breadcrumbSchema, webApplicationSchema } from '../../lib/schema';
+import { CAMPAIGN } from '../../lib/site';
+
+const title = '80/20 and 90/10 Points Calculator South Africa';
+const description =
+  'Calculate price points and total preference points for South African tenders using the 80/20 and 90/10 formulas.';
+const path = '/tools/preference-points-calculator';
+
+const jsonLd = [
+  webApplicationSchema({ name: title, description, path }),
+  breadcrumbSchema([
+    { name: 'Home', path: '/' },
+    { name: 'Points Calculator', path },
+  ]),
+];
+---
+
+<BaseLayout title={title} description={description} path={path} jsonLd={jsonLd}>
+  <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+    <Breadcrumbs items={[{ name: 'Home', path: '/' }, { name: 'Points Calculator', path }]} />
+
+    <header class="mt-4 max-w-3xl">
+      <p class="text-sm font-semibold uppercase tracking-wide text-brand">Free browser-based tool</p>
+      <h1 class="mt-2 text-3xl font-bold tracking-tight text-ink sm:text-4xl">Preference points calculator</h1>
+      <p class="mt-3 text-lg text-muted">
+        Work out price points and the total score for an 80/20 or 90/10 tender. The calculator applies the standard
+        formula and caps the result at the regime maximum.
+      </p>
+    </header>
+
+    <div class="mt-8">
+      <PreferencePointsCalculator client:load />
+    </div>
+
+    <div class="mt-8 max-w-3xl">
+      <ToolDisclaimer campaign={CAMPAIGN.toolPoints} />
+    </div>
+
+    <div class="mt-12 grid max-w-4xl gap-8 md:grid-cols-2">
+      <section>
+        <h2 class="text-xl font-semibold text-ink">80/20 or 90/10?</h2>
+        <p class="mt-2 text-sm text-muted">
+          In broad terms, 80/20 applies to tenders from R30,000 up to R50 million and 90/10 applies above R50 million.
+          The tender documents control. If the notice states a different regime or threshold, use that instead of this
+          calculator.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-xl font-semibold text-ink">Let the price do the work</h2>
+        <p class="mt-2 text-sm text-muted">
+          Price carries most of the available points. A competitive price improves the score quickly, while preference
+          points are capped. Use the result to test scenarios before you finalise a bid, not to assume a win.
+        </p>
+      </section>
+    </div>
+
+    <RelatedLinks
+      links={[
+        {
+          href: '/guides/ai-tender-analysis-south-africa',
+          title: 'AI tender analysis guide',
+          reason: 'See how preference points fit into the wider bid review.',
+        },
+        {
+          href: '/tools/readiness-checker',
+          title: 'Tender readiness checker',
+          reason: 'Check the compliance gaps before you price the bid.',
+        },
+        {
+          href: '/tools/bid-no-bid-scorecard',
+          title: 'Bid or no-bid scorecard',
+          reason: 'Decide whether the opportunity is worth pricing at all.',
+        },
+      ]}
+    />
+  </div>
+</BaseLayout>

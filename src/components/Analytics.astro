@@ -1,0 +1,51 @@
+---
+const plausibleDomain = import.meta.env.PUBLIC_PLAUSIBLE_DOMAIN;
+---
+
+{
+  plausibleDomain && (
+    <script
+      is:inline
+      defer
+      data-domain={plausibleDomain}
+      src="https://plausible.io/js/script.js"
+    />
+  )
+}
+
+<script is:inline>
+  (() => {
+    function track(name, props) {
+      if (typeof window.plausible === 'function') {
+        window.plausible(name, { props });
+        return;
+      }
+      if (window.umami && typeof window.umami.track === 'function') {
+        window.umami.track(name, props);
+      }
+    }
+
+    document.addEventListener('click', (event) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+
+      const anchor = target.closest('a[href]');
+      if (!anchor) return;
+
+      let url;
+      try {
+        url = new URL(anchor.getAttribute('href'), window.location.origin);
+      } catch {
+        return;
+      }
+
+      if (url.hostname !== 'www.tenders-sa.org') return;
+
+      track('Outbound Link', {
+        campaign: url.searchParams.get('utm_campaign') || '',
+        content: url.searchParams.get('utm_content') || '',
+        path: url.pathname,
+      });
+    });
+  })();
+</script>

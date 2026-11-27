@@ -1,0 +1,119 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import RelatedLinks from '../components/RelatedLinks.astro';
+import { SITE, CAMPAIGN } from '../lib/site';
+import { buildTendersSaUrl } from '../lib/tendersSa';
+import { breadcrumbSchema, webPageSchema } from '../lib/schema';
+
+const title = 'About AI Tenders SA';
+const description =
+  'Who runs AI Tenders SA, how it relates to Tenders SA, and what the microsite does and does not promise.';
+const path = '/about';
+
+const trustUrl = buildTendersSaUrl('/trust', CAMPAIGN.footer, 'about_trust');
+const methodologyUrl = buildTendersSaUrl('/methodology/ai-tender-matching', CAMPAIGN.footer, 'about_methodology');
+
+const jsonLd = [
+  webPageSchema({ name: title, description, path }),
+  breadcrumbSchema([
+    { name: 'Home', path: '/' },
+    { name: 'About', path },
+  ]),
+];
+---
+
+<BaseLayout title={title} description={description} path={path} jsonLd={jsonLd}>
+  <div class="mx-auto max-w-3xl px-4 py-10 sm:px-6">
+    <Breadcrumbs items={[{ name: 'Home', path: '/' }, { name: 'About', path }]} />
+
+    <header class="mt-4">
+      <h1 class="text-3xl font-bold tracking-tight text-ink sm:text-4xl">About AI Tenders SA</h1>
+      <p class="mt-3 text-lg text-muted">
+        AI Tenders SA is a procurement guidance microsite for South African suppliers. It is operated by
+        {' '}{SITE.operator}, the company behind Tenders SA.
+      </p>
+    </header>
+
+    <div class="mt-8 space-y-6 text-muted">
+      <section>
+        <h2 class="text-xl font-semibold text-ink">Who runs the site</h2>
+        <p class="mt-2">
+          The site is operated by {SITE.operator}, registration number {SITE.operatorRegistration}. The operator also
+          runs Tenders SA at tenders-sa.org, where live tender listings, matching, alerts, and the full procurement tools
+          are published.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-xl font-semibold text-ink">What this site does</h2>
+        <p class="mt-2">
+          AI Tenders SA focuses on the questions that come before a bid: am I ready, what documents must I return, and
+          how do preference points affect my price? The tools are small, free, and browser-based. They do not require a
+          sign-up and they do not store what you enter.
+        </p>
+        <p class="mt-2">
+          The site also publishes practical guidance on using AI to read tender documents without giving up the human
+          checks a bid still needs.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-xl font-semibold text-ink">What this site does not do</h2>
+        <ul class="mt-2 list-disc space-y-1 pl-5">
+          <li>It does not publish, mirror, or resell individual tender listings.</li>
+          <li>It does not replace the tender notice or the buyer's instructions.</li>
+          <li>It does not act as a government authority, issuing organisation, or procurement regulator.</li>
+          <li>It does not promise rankings, win rates, or accuracy figures that cannot be evidenced.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="text-xl font-semibold text-ink">Editorial approach</h2>
+        <p class="mt-2">
+          Guides are written for South African bidders and reviewed before publication. Each guide carries a review
+          date and a link to the methodology note. Where a topic overlaps with a guide on Tenders SA, the two pages are
+          kept distinct and the main site remains the source of live opportunities.
+        </p>
+        <p class="mt-2">
+          For how the main platform matches tenders, read the{' '}
+          <a class="font-semibold" href={methodologyUrl}>Tenders SA methodology</a>. For the site's own operating
+          standards, read the{' '}
+          <a class="font-semibold" href={trustUrl}>Tenders SA Trust Center</a>.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-xl font-semibold text-ink">Contact</h2>
+        <p class="mt-2">
+          Use the <a class="font-semibold" href="/contact">contact page</a> for the route to the operator.
+        </p>
+      </section>
+    </div>
+
+    <RelatedLinks
+      links={[
+        {
+          href: '/tools/readiness-checker',
+          title: 'Tender readiness checker',
+          reason: 'Check the compliance documents that block a submission.',
+        },
+        {
+          href: '/tools/rfp-checklist-generator',
+          title: 'Returnable documents checklist',
+          reason: 'Build a printable checklist for the documents a buyer expects back.',
+        },
+        {
+          href: '/tools/preference-points-calculator',
+          title: 'Preference points calculator',
+          reason: 'Test the price and preference-point scenarios for a tender.',
+        },
+        {
+          href: '/guides/ai-tender-analysis-south-africa',
+          title: 'AI tender analysis guide',
+          reason: 'Read the practical guide to analysing tender documents.',
+        },
+      ]}
+    />
+  </div>
+</BaseLayout>

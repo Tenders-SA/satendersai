@@ -1,0 +1,125 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import RelatedLinks from '../components/RelatedLinks.astro';
+import { SITE, CAMPAIGN } from '../lib/site';
+import { buildTendersSaUrl } from '../lib/tendersSa';
+import { breadcrumbSchema, webPageSchema } from '../lib/schema';
+
+const title = 'Methodology';
+const description =
+  'How AI Tenders SA produces guidance, how the readiness and preference tools work, and the limits of the information.';
+const path = '/methodology';
+
+const matchingUrl = buildTendersSaUrl('/methodology/ai-tender-matching', CAMPAIGN.footer, 'methodology_matching');
+const trustUrl = buildTendersSaUrl('/trust', CAMPAIGN.footer, 'methodology_trust');
+
+const jsonLd = [
+  webPageSchema({ name: title, description, path }),
+  breadcrumbSchema([
+    { name: 'Home', path: '/' },
+    { name: 'Methodology', path },
+  ]),
+];
+---
+
+<BaseLayout title={title} description={description} path={path} jsonLd={jsonLd}>
+  <div class="mx-auto max-w-3xl px-4 py-10 sm:px-6">
+    <Breadcrumbs items={[{ name: 'Home', path: '/' }, { name: 'Methodology', path }]} />
+
+    <header class="mt-4">
+      <h1 class="text-3xl font-bold tracking-tight text-ink sm:text-4xl">Methodology</h1>
+      <p class="mt-3 text-lg text-muted">
+        This page explains how the site is produced and what the tools can and cannot tell you.
+      </p>
+    </header>
+
+    <div class="mt-8 space-y-6 text-muted">
+      <section>
+        <h2 class="text-xl font-semibold text-ink">How the guidance is written</h2>
+        <p class="mt-2">
+          Guides are written for South African bidders in plain language. Each guide is reviewed before publication and
+          carries a review date. We avoid claims that cannot be evidenced, such as win rates or accuracy percentages.
+          Where a requirement depends on the tender notice, the guide says so and tells you to confirm it with the buyer.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-xl font-semibold text-ink">How the readiness checker works</h2>
+        <p class="mt-2">
+          The quick check gives each applicable compliance area a weight. CIDB is included only for construction. The
+          score is the weighted share of the areas you mark as complete. It is a prompt for a document review, not a legal
+          opinion or a prediction of the evaluation outcome.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-xl font-semibold text-ink">How the checklist generator works</h2>
+        <p class="mt-2">
+          The checklist combines a core set of returnable documents with items that differ by tender type. It is a
+          starting point. Always add the buyer's own returnable schedules and remove anything the notice does not ask
+          for.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-xl font-semibold text-ink">How the preference points calculator works</h2>
+        <p class="mt-2">
+          The calculator applies the standard price-point formula, using 80/20 up to R50 million and 90/10 above it in
+          broad terms. It clamps the price score between zero and the regime maximum and caps claimed preference points.
+          The formula and threshold are shown as at 27 November 2026. The Public Procurement Act 2024 is being
+          implemented and regulations may change, so confirm the regime in the tender document before relying on the
+          result.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-xl font-semibold text-ink">Data and statistics</h2>
+        <p class="mt-2">
+          This site does not hard-code live tender counts. Any aggregate snapshot must come from the Tenders SA platform
+          at build time and carry a date. If a snapshot cannot be fetched, the site hides it rather than showing a stale
+          number.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-xl font-semibold text-ink">Limits and responsibility</h2>
+        <p class="mt-2">
+          {SITE.name} is not a government authority, issuing organisation, or procurement regulator. It does not publish
+          individual tender listings. Always confirm details, eligibility, and submission instructions with the source
+          tender notice or the issuing organisation.
+        </p>
+        <p class="mt-2">
+          For how the main platform performs AI matching, read the{' '}
+          <a class="font-semibold" href={matchingUrl}>Tenders SA matching methodology</a>. For the operator's broader
+          trust commitments, read the <a class="font-semibold" href={trustUrl}>Tenders SA Trust Center</a>.
+        </p>
+      </section>
+    </div>
+
+    <RelatedLinks
+      links={[
+        {
+          href: '/tools/readiness-checker',
+          title: 'Tender readiness checker',
+          reason: 'See the weighted compliance model described above in practice.',
+        },
+        {
+          href: '/tools/rfp-checklist-generator',
+          title: 'Returnable documents checklist',
+          reason: 'Generate the document list the checklist method uses.',
+        },
+        {
+          href: '/tools/preference-points-calculator',
+          title: 'Preference points calculator',
+          reason: 'Test the price-point formula and its caps.',
+        },
+        {
+          href: '/guides/ai-tender-analysis-south-africa',
+          title: 'AI tender analysis guide',
+          reason: 'Read the practical guide and its limits.',
+        },
+      ]}
+    />
+  </div>
+</BaseLayout>

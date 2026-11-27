@@ -46,3 +46,16 @@ next-env.d.ts
 .eslintcache
 .turbo
 .swc
+
+# astro
+/dist/
+/.astro/
+
+# generated images
+/public/og/
+/public/apple-touch-icon.png
+/public/icon-192.png
+/public/icon-512.png
+
+# wrangler
+/.wrangler/

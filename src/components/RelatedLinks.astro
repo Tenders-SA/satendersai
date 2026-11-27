@@ -1,0 +1,30 @@
+---
+interface RelatedLink {
+  href: string;
+  title: string;
+  reason: string;
+}
+
+interface Props {
+  heading?: string;
+  links: RelatedLink[];
+}
+
+const { heading = 'Related tools and guides', links } = Astro.props;
+---
+
+<section class="mt-10 rounded-2xl border border-line bg-white p-5 sm:p-6" aria-labelledby="related-heading">
+  <h2 id="related-heading" class="text-xl font-semibold text-ink">{heading}</h2>
+  <ul class="mt-4 grid gap-3 sm:grid-cols-2">
+    {
+      links.map((link) => (
+        <li class="rounded-xl border border-line p-4 hover:border-brand">
+          <a class="font-semibold" href={link.href}>
+            {link.title}
+          </a>
+          <p class="mt-1 text-sm text-muted">{link.reason}</p>
+        </li>
+      ))
+    }
+  </ul>
+</section>

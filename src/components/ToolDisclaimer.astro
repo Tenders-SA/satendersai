@@ -1,0 +1,17 @@
+---
+import { CAMPAIGN } from '../lib/site';
+import { buildTendersSaUrl } from '../lib/tendersSa';
+
+interface Props {
+  campaign?: string;
+}
+
+const { campaign = CAMPAIGN.toolReadiness } = Astro.props;
+const methodologyUrl = buildTendersSaUrl('/methodology/ai-tender-matching', campaign, 'disclaimer_methodology');
+---
+
+<p class="rounded-xl border border-line bg-brand-soft/60 p-4 text-sm text-muted">
+  <strong class="text-ink">Important:</strong> AI Tenders SA is not a government authority, issuing organisation, or
+  procurement regulator. Always confirm tender details, eligibility, and submission instructions with the source tender
+  notice or issuing organisation. <a href={methodologyUrl}>Read how AI matching works</a>.
+</p>
