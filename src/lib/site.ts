@@ -24,6 +24,14 @@ export const SISTER_PLATFORM = {
   description: 'Security compliance for South African companies.',
 } as const;
 
+export const HOSTINGER_PROMOTION = {
+  name: 'Hostinger',
+  discount: '60% off',
+  url: 'https://www.hostinger.com?REFERRALCODE=K8MMOBIUSRLS',
+  description:
+    'Hosting special for AI Tenders SA visitors: save 60% on Hostinger web hosting plans through our partner link.',
+} as const;
+
 export const CONTACT = {
   email: 'support@aitenderssa.co.za',
   phoneDisplay: '+27 60 705 6019',

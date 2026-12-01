@@ -1,8 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { CAMPAIGN, SITE } from '../lib/site';
+import { CAMPAIGN, HOSTINGER_PROMOTION, SITE } from '../lib/site';
 import { buildTendersSaUrl } from '../lib/tendersSa';
-import { organizationSchema, webPageSchema, websiteSchema } from '../lib/schema';
+import { hostingPromotionSchema, organizationSchema, webPageSchema, websiteSchema } from '../lib/schema';
 
 const title = 'AI Tenders SA | AI procurement guidance for South Africa';
 const description =
@@ -74,6 +74,7 @@ const jsonLd = [
   organizationSchema(),
   websiteSchema(),
   webPageSchema({ name: title, description, path }),
+  hostingPromotionSchema(),
 ];
 ---
 
@@ -137,6 +138,32 @@ const jsonLd = [
           </li>
         </ul>
       </div>
+    </div>
+  </section>
+
+  <section class="border-y border-brand/20 bg-brand-soft" aria-labelledby="hosting-promotion-heading">
+    <div
+      class="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-6 sm:px-6 md:flex-row md:items-center md:justify-between"
+    >
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-wide text-brand-dark">Partner hosting special</p>
+        <h2 id="hosting-promotion-heading" class="mt-1 text-xl font-bold text-ink">
+          {HOSTINGER_PROMOTION.discount} web hosting at {HOSTINGER_PROMOTION.name}
+        </h2>
+        <p class="mt-1 max-w-2xl text-sm text-muted">
+          Need a website for your supplier profile, bid portal, or service catalogue? Build it on Hostinger hosting and
+          save {HOSTINGER_PROMOTION.discount} when you sign up through our referral link.
+        </p>
+      </div>
+      <a
+        href={HOSTINGER_PROMOTION.url}
+        target="_blank"
+        rel="sponsored noopener noreferrer"
+        class="inline-flex shrink-0 items-center justify-center rounded-full bg-brand px-6 py-3 text-sm font-semibold text-white hover:bg-brand-dark"
+      >
+        Claim {HOSTINGER_PROMOTION.discount} at {HOSTINGER_PROMOTION.name}
+        <span class="ml-1" aria-hidden="true">&#8599;</span>
+      </a>
     </div>
   </section>
 

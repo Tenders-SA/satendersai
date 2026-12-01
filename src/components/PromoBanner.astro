@@ -1,0 +1,22 @@
+---
+import { HOSTINGER_PROMOTION } from '../lib/site';
+---
+
+<div class="no-print bg-brand-dark text-white">
+  <div
+    class="mx-auto flex max-w-6xl flex-col items-center justify-center gap-1 px-4 py-2 text-center text-xs sm:flex-row sm:gap-3 sm:text-sm"
+  >
+    <p>
+      <span class="font-semibold">Hosting special:</span>
+      <span>Get {HOSTINGER_PROMOTION.discount} at {HOSTINGER_PROMOTION.name}.</span>
+    </p>
+    <a
+      href={HOSTINGER_PROMOTION.url}
+      target="_blank"
+      rel="sponsored noopener noreferrer"
+      class="font-semibold text-white underline underline-offset-2 hover:text-accent"
+    >
+      Claim the {HOSTINGER_PROMOTION.discount} deal <span aria-hidden="true">&#8599;</span>
+    </a>
+  </div>
+</div>

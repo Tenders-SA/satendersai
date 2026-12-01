@@ -1,4 +1,4 @@
-import { CONTACT, SITE } from './site';
+import { CONTACT, HOSTINGER_PROMOTION, SITE } from './site';
 
 const ORGANIZATION_ID = `${SITE.origin}/#organization`;
 const WEBSITE_ID = `${SITE.origin}/#website`;
@@ -38,6 +38,31 @@ export function websiteSchema(): Record<string, unknown> {
     description: 'Practical AI tender guidance and readiness tools for South African suppliers.',
     inLanguage: SITE.locale,
     publisher: { '@id': ORGANIZATION_ID },
+  };
+}
+
+export function hostingPromotionSchema(): Record<string, unknown> {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: `${HOSTINGER_PROMOTION.name} web hosting — ${HOSTINGER_PROMOTION.discount}`,
+    description: HOSTINGER_PROMOTION.description,
+    brand: {
+      '@type': 'Brand',
+      name: HOSTINGER_PROMOTION.name,
+    },
+    offers: {
+      '@type': 'Offer',
+      url: HOSTINGER_PROMOTION.url,
+      priceCurrency: 'ZAR',
+      availability: 'https://schema.org/InStock',
+      seller: {
+        '@type': 'Organization',
+        name: HOSTINGER_PROMOTION.name,
+        url: 'https://www.hostinger.com/',
+      },
+      description: `${HOSTINGER_PROMOTION.discount} on Hostinger web hosting plans via the AI Tenders SA partner link.`,
+    },
   };
 }
 

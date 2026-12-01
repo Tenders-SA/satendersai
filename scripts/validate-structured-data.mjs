@@ -6,6 +6,7 @@ const SITE_ORIGIN = 'https://aitenderssa.co.za';
 const APPROVED_PARTNER_LINKS = new Set([
   'https://customlogic.tech/',
   'https://psirasecurity.co.za/',
+  'https://www.hostinger.com?REFERRALCODE=K8MMOBIUSRLS',
 ]);
 const tendersSaAllowlist = new Set(
   JSON.parse(readFileSync(join('src', 'lib', 'tenders-sa-allowlist.json'), 'utf8')),
